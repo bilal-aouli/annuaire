@@ -1,52 +1,39 @@
-/* Style « passeport » : menu latéral bordeaux et fiches horizontales */
+/* Design vert et or : CSS seulement */
+:root { --vert: #15331f; --or: #d9ab4a; --creme: #faf5ec; }
 * { box-sizing: border-box; }
-body {
-  margin: 0; min-height: 100vh;
-  display: grid; grid-template-columns: 250px 1fr;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  background: #f3f1f6; color: #24131c;
-}
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--creme); color: #17251b; text-align: center; }
 
-/* Menu latéral */
-header { background: #5b1233; color: #f6d98b; padding: 2rem 1.2rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-h1 { margin: 0 0 2rem; font-size: 2.1rem; line-height: 1.05; font-weight: 800; }
-nav { display: flex; flex-direction: column; gap: .3rem; }
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
-nav button { text-align: left; padding: .7rem 1rem; background: none; border: 0; border-radius: 999px; color: #fff; }
-nav button:hover { background: #7a2449; }
-nav button.actif { background: #f6d98b; color: #5b1233; }
-:focus-visible { outline: 3px solid #d69a00; outline-offset: 2px; }
+/* En-tête */
+header { background: var(--vert); color: #fff; padding: 20px 16px; }
+h1 { margin: 0 0 16px; font-size: clamp(2rem, 6vw, 3rem); }
+h1::before { content: "🌍 "; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+button, select, input { font: inherit; cursor: pointer; border-radius: 999px; border: 1px solid var(--or); padding: 9px 18px; background: #fff; color: var(--vert); }
+nav button { background: transparent; color: #fff; }
+nav button:hover, nav button:focus, nav button.actif { background: var(--or); color: var(--vert); }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 
-/* Zone principale */
-main { padding: 2rem; min-width: 0; }
-.outils { display: flex; flex-wrap: wrap; gap: .8rem; }
-input, select { background: transparent; border: 0; border-bottom: 3px solid #5b1233; padding: .6rem .2rem; }
-#filtre { flex: 1; min-width: 12rem; font-size: 1.4rem; }
-#message.erreur { color: #b00020; }
+/* Bannière : recherche et tri */
+main { padding: 0 0 32px; }
+.outils { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 36px 16px; background: linear-gradient(90deg, #e3c999, #faf1df, #e8d3aa); }
+#filtre { width: min(100%, 560px); padding: 14px 24px; cursor: text; }
+#message { font-weight: bold; }
 
-/* Fiches : drapeau à gauche, informations à droite */
-#liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: .8rem; }
-.carte {
-  position: relative; cursor: pointer; background: #fff; border-radius: 18px; padding: 1rem;
-  display: grid; grid-template-columns: 96px 1fr; column-gap: 1rem; align-content: center;
-}
-.carte:hover { box-shadow: 0 0 0 2px #5b1233; }
-.carte img { grid-row: 1 / span 3; align-self: center; width: 96px; height: 72px; object-fit: contain; }
-.carte h2 { margin: 0 2rem .4rem 0; font-size: 1.2rem; }
-.carte p { margin: .1rem 0; font-size: .9rem; color: #66535e; }
-.etoile { position: absolute; top: .6rem; right: .6rem; background: none; border: 0; font-size: 1.5rem; color: #b07c00; }
+/* Cartes */
+#liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; max-width: 1100px; margin: auto; padding: 0 16px; }
+.carte { position: relative; display: block; padding: 48px 10px 14px; background: #fff; border: 2px solid #eee3cf; border-radius: 14px; box-shadow: 0 3px 10px rgb(21 51 31 / .08); cursor: pointer; }
+.carte:hover, .carte:focus { border-color: var(--or); background: #fbecc8; }
+.carte img { width: 100%; height: 85px; object-fit: contain; }
+.carte h2 { font-size: 1.05rem; margin: 10px 0 6px; }
+.carte p { margin: 3px 0; font-size: .8rem; color: #56625a; }
 
-/* Fenêtre de détail */
-dialog { border: 0; border-top: 10px solid #f6d98b; border-radius: 18px; padding: 1.5rem; width: min(90vw, 28rem); color: #24131c; }
-dialog::backdrop { background: rgb(36 19 28 / .7); }
-dialog button { background: #5b1233; color: #fff; border: 0; border-radius: 999px; padding: .5rem 1.4rem; }
+/* Étoile */
+.etoile { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; padding: 4px; color: #a87c20; }
+.etoile svg { width: 100%; height: 100%; fill: none; stroke: #6b7269; stroke-width: 2; }
+.etoile[aria-pressed="true"] svg { fill: var(--or); stroke: #a87c20; }
 
-/* Téléphone : le menu passe en haut */
-@media (max-width: 700px) {
-  body { display: block; }
-  header { position: static; height: auto; padding: 1.2rem 1rem; }
-  h1 { margin-bottom: 1rem; }
-  nav { flex-direction: row; flex-wrap: wrap; }
-  main { padding: 1rem; }
-}
+/* Détail : panneau à droite */
+dialog { margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(90vw, 360px); border: 0; border-left: 8px solid var(--or); padding: 32px 24px; color: #17251b; }
+dialog::backdrop { background: rgb(21 51 31 / .5); }
+dialog h2 { font-size: 2rem; color: var(--vert); }
+dialog button { background: var(--vert); color: #f6d98b; }
