@@ -1,14 +1,29 @@
+// ===== Préparation =====
+const liste = document.querySelector("#liste");
+const message = document.querySelector("#message");
+const filtre = document.querySelector("#filtre");
+const tri = document.querySelector("#tri");
+const detail = document.querySelector("#detail");
+const nomsPays = new Intl.DisplayNames(["fr"], { type: "region" });
+let pays = [];
+let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
 
+// ===== Étape 10h30 : fetch et console.log =====
+// ===== Étape 13h00 : les trois états et localStorage =====
 async function chargerPays(region) {
-  const message = document.querySelector("#message");
+  localStorage.setItem("continent", region); // mémoriser
+
+  // État 1 : chargement
+  pays = [];
+  liste.replaceChildren();
+  message.style.color = "";
+  message.textContent = "Chargement…";
+
   try {
     const reponse = await fetch(`https://countries.dev/region/${region}`);
-    console.log("Statut :", reponse.status);
+    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
     const donnees = await reponse.json();
     console.log(donnees);
-<<<<<<< HEAD
-    message.textContent = `Fetch OK : ${donnees.length} pays`;
-=======
     console.log(Object.keys(donnees[0])); // noms des propriétés
 
     pays = donnees.map(p => ({
@@ -35,7 +50,7 @@ function creerCarte(p) {
     <h2>${p.nom}</h2>
     <p>Capitale : ${p.capitale}</p>
     <p>Population : ${p.population.toLocaleString("fr-FR")}</p>
-   <button class="etoile" aria-label="Favori" aria-pressed="${favori}"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></button>`;
+    <button class="etoile" aria-label="Favori">${favori ? "★" : "☆"}</button>`;
 
   // Bonus : favoris
   carte.querySelector(".etoile").addEventListener("click", e => {
@@ -82,11 +97,18 @@ async function ouvrirDetail(code) {
     superficie.textContent = p.area
       ? `Superficie : ${p.area.toLocaleString("fr-FR")} km²`
       : "Superficie : non renseignée";
->>>>>>> 6472ad9 (Détail et design)
   } catch (erreur) {
     console.error(erreur);
-    message.textContent = `Erreur : ${erreur.message}`;
+    langues.textContent = "Erreur de chargement du détail.";
   }
 }
 
-chargerPays("Africa");
+// ===== Événements =====
+document.querySelectorAll("[data-region]").forEach(bouton =>
+  bouton.addEventListener("click", () => chargerPays(bouton.dataset.region)));
+filtre.addEventListener("input", afficher);
+tri.addEventListener("change", afficher);
+
+// ===== Étape 13h00 : dernier continent mémorisé =====
+const dernier = localStorage.getItem("continent");
+if (dernier) chargerPays(dernier);
