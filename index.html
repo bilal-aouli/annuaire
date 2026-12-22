@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’annuaire des pays</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>L’annuaire des pays</h1>
+    <nav id="continents" aria-label="Continents">
+      <button data-region="Africa">Afrique</button>
+      <button data-region="Europe">Europe</button>
+      <button data-region="Asia">Asie</button>
+      <button data-region="Americas">Amériques</button>
+      <button data-region="Oceania">Océanie</button>
+    </nav>
+  </header>
+  <main>
+    <div class="outils">
+      <input id="filtre" type="search" placeholder="Filtrer par nom" aria-label="Filtrer par nom">
+      <select id="tri" aria-label="Trier">
+        <option value="nom">Trier par nom</option>
+        <option value="population">Trier par population</option>
+      </select>
+    </div>
+    <p id="message" role="status">Choisissez un continent.</p>
+    <div id="liste"></div>
+  </main>
+  <dialog id="detail">
+    <h2></h2>
+    <p id="langues"></p>
+    <p id="monnaie"></p>
+    <p id="superficie"></p>
+    <form method="dialog"><button>Fermer</button></form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
